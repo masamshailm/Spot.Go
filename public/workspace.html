@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SpotGo</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="Mystyle.css">
+  </head>
+  <body>
+    <nav>
+      <div class="logo">SpotGo</div>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="map.html">Map</a>
+        <a href="compare.html">Compare</a>
+        <a href="events.html">Events</a>
+        <a href="login.html" id="auth-link">Log in</a>
+      </div>
+    </nav>
+
+    <main class="details">
+      <a href="index.html" class="back-link">Back to all workspaces</a>
+
+      <div class="title-row">
+        <h1 id="ws-name">Loading...</h1>
+        <div class="title-actions">
+          <button id="listen-btn" class="fav-big listen-btn" type="button" aria-label="Listen to this page">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            <span>Listen</span>
+          </button>
+          <button id="fav-btn" class="fav-big" type="button">&#9825; Save</button>
+        </div>
+      </div>
+      <p class="area" id="ws-area"></p>
+      <p class="area" id="ws-views"></p>
+
+      <!-- Photo gallery: the place, its extra photos, and every room -->
+      <div class="gallery" id="gallery">
+        <div class="gallery-main">
+          <img class="details-img" id="ws-img" alt="">
+          <span class="gallery-caption" id="gallery-caption"></span>
+          <button type="button" class="gallery-nav prev" data-move="-1" aria-label="Previous photo">&lsaquo;</button>
+          <button type="button" class="gallery-nav next" data-move="1" aria-label="Next photo">&rsaquo;</button>
+          <span class="gallery-count" id="gallery-count"></span>
+        </div>
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+      </div>
+
+      <div class="info">
+        <p id="ws-description"></p>
+        <b>Address:</b> <span id="ws-address"></span><br>
+        <b>Phone:</b> <span id="ws-phone"></span><br>
+        <b>Refund policy:</b> <span id="ws-cancel"></span><br>
+        <a id="ws-directions" class="book-btn" target="_blank" rel="noopener">Get Directions</a>
+        <a id="ws-compare" class="book-btn light-btn" href="compare.html">Compare with others</a>
+        <div class="social-links" id="ws-social"></div>
+      </div>
+
+      <h2>Rooms</h2>
+      <div id="rooms"></div>
+
+      <h2 id="slots-title">Choose a room to see its time slots</h2>
+
+      <div class="picker">
+        <div class="calendar-box">
+          <div class="calendar-head">Choose a date</div>
+          <div id="month-cal" class="month-cal"></div>
+        </div>
+
+        <div class="slots-box">
+          <div class="slots-head">
+            <b>Available Time Slots</b>
+            <span id="slots-date"></span>
+          </div>
+          <div class="slots" id="slots"></div>
+          <p class="cancel-note" id="cancel-note-box"></p>
+        </div>
+      </div>
+
+      <div class="info" id="addons-box" style="display:none;">
+        <b>Add-ons</b> <span class="area">(optional, added once to the booking)</span>
+        <div id="addons"></div>
+      </div>
+
+      <div class="info" id="pay-box">
+        <b>How will you pay?</b>
+        <div class="pay-methods" id="pay-methods"></div>
+        <p class="prepay-note" id="prepay-note" hidden>Because of many cancellations, you can only pay online in advance for now.</p>
+      </div>
+
+      <p id="selected-slot" class="area">No time selected.</p>
+      <button id="book-btn" class="book-btn">Book now</button>
+
+      <div id="events-section" style="display:none;">
+        <h2>Upcoming events here</h2>
+        <div id="ws-events"></div>
+      </div>
+
+      <h2>Reviews</h2>
+      <div class="rating-summary" id="rating-summary"></div>
+      <div id="reviews"></div>
+
+      <div class="review-form" id="review-form" style="display:none;">
+        <h3 class="review-form-title">Write a review</h3>
+        <p class="area">How was your visit? Your stars change this place's rating.</p>
+
+        <!-- Star picker: 5 radio buttons drawn as stars (written 5 to 1, the CSS shows them 1 to 5) -->
+        <fieldset class="star-picker">
+          <legend>Rating</legend>
+          <input type="radio" id="star-5" name="review-stars" value="5"><label for="star-5" title="Excellent" aria-label="5 stars">&#9733;</label>
+          <input type="radio" id="star-4" name="review-stars" value="4"><label for="star-4" title="Good" aria-label="4 stars">&#9733;</label>
+          <input type="radio" id="star-3" name="review-stars" value="3"><label for="star-3" title="Okay" aria-label="3 stars">&#9733;</label>
+          <input type="radio" id="star-2" name="review-stars" value="2"><label for="star-2" title="Poor" aria-label="2 stars">&#9733;</label>
+          <input type="radio" id="star-1" name="review-stars" value="1"><label for="star-1" title="Bad" aria-label="1 star">&#9733;</label>
+          <span class="star-word" id="star-word">Choose a rating</span>
+        </fieldset>
+
+        <div class="comment-box">
+          <label for="review-comment">Your comment</label>
+          <textarea id="review-comment" rows="4" maxlength="500" placeholder="What did you like? What could be better?"></textarea>
+          <span class="char-count" id="char-count">0 / 500</span>
+        </div>
+        <p id="review-message" class="login-error"></p>
+        <button id="review-btn" class="book-btn">Submit review</button>
+      </div>
+    </main>
+
+    <script src="i18n.js"></script>
+    <script src="ui.js"></script>
+    <script src="voice.js"></script>
+    <script src="geo.js"></script>
+    <script src="nav.js"></script>
+    <script src="workspace.js"></script>
+  </body>
+</html>

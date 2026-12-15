@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Workspaces - SpotGo</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="Mystyle.css">
+  </head>
+  <body>
+    <div class="dash">
+      <aside class="dash-side">
+        <div class="logo">SpotGo</div>
+        <div class="area">Owner Panel</div>
+
+        <a class="side-link" href="manager.html">Dashboard</a>
+        <a class="side-link active" href="manager-workspaces.html">My Workspaces</a>
+        <a class="side-link" href="manager-availability.html">Availability</a>
+        <a class="side-link" href="manager-events.html">Events</a>
+        <a class="side-link" href="manager-earnings.html">Earnings</a>
+        <a class="side-link" href="manager-reviews.html">Reviews</a>
+        <a class="side-link logout" href="#" id="logout-link">Log out</a>
+      </aside>
+
+      <div class="dash-main">
+        <h1>My Workspaces</h1>
+        <p class="area">Edit your workspace details and manage the rooms and their prices.</p>
+
+        <p id="page-message" class="page-message"></p>
+
+        <!-- Shown to a new owner right after signing up -->
+        <div class="dash-panel welcome-steps" id="welcome-steps" hidden>
+          <h2>Welcome! List your workspace in 4 steps</h2>
+          <ol class="steps-row">
+            <li><b>1</b><span>Add your workspace: name, area, address, and payment methods</span></li>
+            <li><b>2</b><span>Add the rooms with their capacity and price per hour</span></li>
+            <li><b>3</b><span>Upload a main photo, more photos, and a photo of each room</span></li>
+            <li><b>4</b><span>Wait for the admin's approval. Then customers see your place and book it</span></li>
+          </ol>
+        </div>
+
+        <details class="dash-panel add-box">
+          <summary><b>Add a new workspace</b></summary>
+          <p class="area">A new workspace stays hidden until the admin approves it.</p>
+          <form class="ws-form" data-id="new">
+            <div class="form-grid">
+              <label>Workspace name <input name="name" required maxlength="80"></label>
+              <label>Area <input name="area" list="areas" required maxlength="50"></label>
+              <label>Address <input name="address" maxlength="150"></label>
+              <label>Phone <input name="phone" maxlength="20"></label>
+              <label>Latitude <input name="latitude" type="number" step="any"></label>
+              <label>Longitude <input name="longitude" type="number" step="any"></label>
+              <label>Full refund until (hours before) <input name="cancelHours" type="number" min="0" max="72" value="6" required></label>
+            </div>
+            <label class="full">Description <textarea name="description" rows="2" maxlength="500"></textarea></label>
+            <div class="form-grid">
+              <label>Name in Arabic (optional) <input name="nameAr" maxlength="80" dir="rtl"></label>
+              <label>Address in Arabic (optional) <input name="addressAr" maxlength="150" dir="rtl"></label>
+            </div>
+            <label class="full">Description in Arabic (optional) <textarea name="descriptionAr" rows="2" maxlength="500" dir="rtl"></textarea></label>
+            <div id="new-extra-fields"></div>
+            <button class="book-btn" type="submit">Add workspace</button>
+          </form>
+        </details>
+
+        <div id="ws-list"><p class="area">Loading...</p></div>
+
+        <datalist id="areas">
+          <option value="Zamalek"><option value="Downtown"><option value="Maadi"><option value="Dokki">
+          <option value="Nasr City"><option value="Heliopolis"><option value="New Cairo"><option value="Mohandessin">
+          <option value="Garden City"><option value="6th of October">
+        </datalist>
+      </div>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="ui.js"></script>
+    <script src="voice.js"></script>
+    <script src="notif.js"></script>
+    <script src="dash-common.js"></script>
+    <script src="manager-workspaces.js"></script>
+  </body>
+</html>

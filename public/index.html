@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SpotGo</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="Mystyle.css">
+  </head>
+  <body>
+    <nav>
+      <div class="logo">SpotGo</div>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="map.html">Map</a>
+        <a href="compare.html">Compare</a>
+        <a href="events.html">Events</a>
+        <a href="login.html" id="auth-link">Log in</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <p class="greeting" id="greeting"></p>
+        <h1>Find Your Perfect Workspace</h1>
+        <p>Study, work, create. Discover the best workspaces in Cairo.</p>
+
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Search by area, name, or room type (English or عربي)" aria-label="Search">
+          <select id="type-filter" aria-label="Room type">
+            <option value="">All room types</option>
+            <option value="Co-working Desk">Co-working Desk</option>
+            <option value="Meeting Room">Meeting Room</option>
+            <option value="Private Room">Private Room</option>
+            <option value="Quiet Desk Area">Quiet Desk Area</option>
+            <option value="Shared Space">Shared Space</option>
+            <option value="Workshop Room">Workshop Room</option>
+          </select>
+          <select id="price-filter" aria-label="Maximum price per hour">
+            <option value="">Any price</option>
+            <option value="20">Up to EGP 20 / hour</option>
+            <option value="30">Up to EGP 30 / hour</option>
+            <option value="50">Up to EGP 50 / hour</option>
+            <option value="100">Up to EGP 100 / hour</option>
+          </select>
+          <button id="search-btn">Search</button>
+          <button id="near-btn" class="near-btn" type="button">Near me</button>
+        </div>
+        <p id="near-message" class="near-message"></p>
+
+        <!-- Numbers that count up when the page opens -->
+        <div class="hero-stats">
+          <div><b data-count="workspaces">0</b><span>Workspaces</span></div>
+          <div><b data-count="areas">0</b><span>Areas in Cairo</span></div>
+          <div><b data-count="rooms">0</b><span>Rooms</span></div>
+          <div><b data-count="bookings">0</b><span>Bookings</span></div>
+        </div>
+      </section>
+
+      <!-- If the location is not allowed: choose your area instead -->
+      <div class="near-areas" id="near-areas" hidden>
+        <p>We could not get your location. Choose your area instead:</p>
+        <div class="area-chips" id="area-chips"></div>
+      </div>
+
+      <!-- Space types with photos: click one to see only that kind of room -->
+      <section class="space-types">
+        <h2>What do you need today?</h2>
+        <div class="type-tiles">
+          <button type="button" class="type-tile" data-type="Quiet Desk Area" style="--img:url('images/study-nook.jpg')"><b>Quiet study</b><span>Focus without noise</span></button>
+          <button type="button" class="type-tile" data-type="Meeting Room" style="--img:url('images/workspace-cairo.jpg')"><b>Meeting rooms</b><span>For your team or project</span></button>
+          <button type="button" class="type-tile" data-type="Private Room" style="--img:url('images/quiet-hours.jpg')"><b>Private rooms</b><span>A room just for you</span></button>
+          <button type="button" class="type-tile" data-type="Workshop Room" style="--img:url('images/focus-lab.jpg')"><b>Workshops and training</b><span>Space for trainers</span></button>
+          <button type="button" class="type-tile" data-type="Co-working Desk" style="--img:url('images/orbit.jpg')"><b>Co-working desks</b><span>Work next to others</span></button>
+          <a class="type-tile" href="events.html" style="--img:url('images/pioneer.jpg')"><b>Events</b><span>Workshops and hobbies</span></a>
+        </div>
+      </section>
+
+      <section class="recommend" hidden>
+        <h2 id="rec-title">Recommended for you</h2>
+        <div class="rec-list" id="rec-workspaces"></div>
+      </section>
+
+      <section class="popular">
+        <h2 id="cards-title">Popular Workspaces</h2>
+
+        <div class="cards" id="cards"></div>
+
+        <p id="no-results" class="no-results">No workspaces found.</p>
+      </section>
+
+      <!-- The 3 scenarios: what each kind of user does, step by step -->
+      <section class="how-it-works" id="how-it-works">
+        <h2>How SpotGo works</h2>
+        <div class="tabs how-tabs" role="tablist">
+          <button class="tab active" type="button" role="tab" data-how="student">I am a student or freelancer</button>
+          <button class="tab" type="button" role="tab" data-how="owner">I own a workspace</button>
+          <button class="tab" type="button" role="tab" data-how="admin">I am the admin</button>
+        </div>
+
+        <ol class="how-steps" data-how-panel="student">
+          <li><span class="how-num">1</span><b>Search or get suggestions</b><span>Type an area in English or Arabic, use your voice, or pick from "Recommended for you".</span></li>
+          <li><span class="how-num">2</span><b>Compare and choose</b><span>See photos of every room, prices, reviews, and the free hours in the calendar.</span></li>
+          <li><span class="how-num">3</span><b>Book and pay your way</b><span>Cash or card at the place, InstaPay, Vodafone Cash, or bank transfer.</span></li>
+          <li><span class="how-num">4</span><b>Go there</b><span>Get directions on the map. You get a notification when the owner confirms.</span></li>
+          <li><span class="how-num">5</span><b>Rate it</b><span>Give stars and a comment. Your rating changes the place's average, so others choose better.</span></li>
+        </ol>
+        <ol class="how-steps" data-how-panel="owner" hidden>
+          <li><span class="how-num">1</span><b>Sign up as an owner</b><span>Choose "I own a workspace" when you create your account.</span></li>
+          <li><span class="how-num">2</span><b>Add your place</b><span>Name, area, address, rooms, prices per hour, and the payment methods you accept.</span></li>
+          <li><span class="how-num">3</span><b>Upload photos</b><span>A main photo, more photos of the place, and a photo of every room.</span></li>
+          <li><span class="how-num">4</span><b>Get approved</b><span>After the admin approves it, your place appears to everyone with a "New" badge.</span></li>
+          <li><span class="how-num">5</span><b>Receive bookings</b><span>Confirm bookings, see your earnings and reviews, and add events.</span></li>
+        </ol>
+        <ol class="how-steps" data-how-panel="admin" hidden>
+          <li><span class="how-num">1</span><b>Approve new places</b><span>Check every new workspace before customers can see it.</span></li>
+          <li><span class="how-num">2</span><b>Keep reviews fair</b><span>Read reported reviews and keep or delete them.</span></li>
+          <li><span class="how-num">3</span><b>Watch cancellations</b><span>Warn customers who cancel often, or ask them to pay in advance.</span></li>
+          <li><span class="how-num">4</span><b>Talk to everyone</b><span>Send announcements to customers, owners, or both.</span></li>
+          <li><span class="how-num">5</span><b>Follow the numbers</b><span>Charts of bookings, areas, and the most booked places.</span></li>
+        </ol>
+
+        <div class="how-cta">
+          <a class="book-btn" href="#top" data-how-cta="student">Start searching</a>
+          <a class="book-btn" href="signup.html?type=owner" data-how-cta="owner" hidden>List your workspace</a>
+        </div>
+      </section>
+    </main>
+    <script src="i18n.js"></script>
+    <script src="ui.js"></script>
+    <script src="voice.js"></script>
+    <script src="geo.js"></script>
+    <script src="script.js"></script>
+    <script src="recommend.js"></script>
+    <script src="home.js"></script>
+    <script src="nav.js"></script>
+  </body>
+</html>

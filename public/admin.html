@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin - SpotGo</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="Mystyle.css">
+  </head>
+  <body>
+    <div class="dash">
+      <aside class="dash-side">
+        <div class="logo">SpotGo</div>
+        <div class="area">Admin Panel</div>
+
+        <a class="side-link active" href="admin.html">Dashboard</a>
+        <a class="side-link" href="#panel" data-go="users">Users</a>
+        <a class="side-link" href="#panel" data-go="workspaces">Workspaces</a>
+        <a class="side-link" href="#panel" data-go="bookings">Bookings</a>
+        <a class="side-link" href="#panel" data-go="reports">Reports</a>
+        <a class="side-link" href="#announce">Announcement</a>
+        <a class="side-link logout" href="#" id="logout-link">Log out</a>
+      </aside>
+
+      <div class="dash-main">
+        <h1>Admin dashboard</h1>
+        <p class="area">An overview of the whole website.</p>
+
+        <!-- 1) The numbers. Each card opens its list when clicked. -->
+        <div class="stats admin-stats">
+          <a class="stat stat-link" href="#panel" data-go="users">
+            <span class="stat-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.4.2 4.2 1.9 5 5.4"/></svg></span>
+            <span class="stat-label">Users</span><span class="stat-value" id="stat-users">0</span>
+          </a>
+          <a class="stat stat-link" href="#panel" data-go="workspaces">
+            <span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5M8 8h2M14 8h2M8 12h2M14 12h2"/></svg></span>
+            <span class="stat-label">Workspaces</span><span class="stat-value" id="stat-workspaces">0</span>
+          </a>
+          <a class="stat stat-link" href="#panel" data-go="bookings">
+            <span class="stat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+            <span class="stat-label">Bookings</span><span class="stat-value" id="stat-bookings">0</span>
+          </a>
+          <div class="stat">
+            <span class="stat-icon"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9v.01M18 15v.01"/></svg></span>
+            <span class="stat-label">Income (EGP)</span><span class="stat-value" id="stat-income">0</span>
+          </div>
+          <a class="stat stat-link" href="#panel" data-go="reports">
+            <span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span>
+            <span class="stat-label">Open reports</span><span class="stat-value" id="stat-reports">0</span>
+          </a>
+          <div class="stat">
+            <span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span class="stat-label">Workspace page visitors</span><span class="stat-value" id="stat-views">0</span>
+          </div>
+        </div>
+
+        <!-- 2) Things the admin should do now -->
+        <div class="dash-panel todo-panel">
+          <h2>Needs your action</h2>
+          <div id="todo" class="todo-list"></div>
+        </div>
+
+        <!-- 3) Charts -->
+        <div class="chart-grid">
+          <div class="dash-panel chart-card chart-wide">
+            <h2>Booked hours per day</h2>
+            <p class="area">Pending and confirmed bookings, for every day that has time slots.</p>
+            <div id="chart-days"></div>
+          </div>
+
+          <div class="dash-panel chart-card">
+            <h2>Bookings by status</h2>
+            <div id="chart-status"></div>
+          </div>
+
+          <div class="dash-panel chart-card">
+            <h2>Bookings by area</h2>
+            <div id="chart-areas"></div>
+          </div>
+
+          <div class="dash-panel chart-card chart-wide">
+            <h2>Top 5 workspaces</h2>
+            <div id="chart-top"></div>
+          </div>
+        </div>
+
+        <!-- 4) Latest activity and the announcement form -->
+        <div class="chart-grid">
+          <div class="dash-panel">
+            <h2>Recent activity</h2>
+            <div id="activity" class="activity"></div>
+          </div>
+
+          <div class="dash-panel" id="announce">
+            <h2>Send an announcement</h2>
+            <p class="area">It reaches the users as a notification.</p>
+            <form id="announce-form" class="announce-form">
+              <label for="ann-en">Message in English</label>
+              <textarea id="ann-en" rows="2" maxlength="300" dir="ltr" placeholder="Example: New workspaces in Zamalek this week!"></textarea>
+              <label for="ann-ar">Message in Arabic</label>
+              <textarea id="ann-ar" rows="2" maxlength="300" dir="rtl" placeholder="مثال: أماكن جديدة في الزمالك هذا الأسبوع!"></textarea>
+              <label for="ann-to">Send to</label>
+              <select id="ann-to">
+                <option value="all">Everyone</option>
+                <option value="user">Customers only</option>
+                <option value="manager">Managers only</option>
+              </select>
+              <button type="submit" class="book-btn">Send</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- 5) The lists -->
+        <div class="dash-panel" id="panel">
+          <div class="tabs">
+            <button class="tab active" data-tab="users">Users</button>
+            <button class="tab" data-tab="workspaces">Workspaces</button>
+            <button class="tab" data-tab="bookings">Bookings</button>
+            <button class="tab" data-tab="reports">Reports <span id="count-reports"></span></button>
+          </div>
+
+          <div class="list-tools">
+            <input type="search" id="list-search" placeholder="Search by name, email, or workspace">
+            <select id="list-filter" aria-label="Filter"></select>
+          </div>
+
+          <p id="admin-message" class="login-error"></p>
+          <div id="list"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="ui.js"></script>
+    <script src="voice.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

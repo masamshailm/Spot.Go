@@ -1,0 +1,21 @@
+# Files that must NOT be uploaded to GitHub
+
+# Libraries (the hosting website installs them again with "npm install")
+node_modules/
+
+# Payment-proof photos of real customers (private)
+uploads/
+
+# The database (it has users and passwords; online it is created by setup-db.js)
+*.db
+*.db-journal
+
+# Big original photos (the site uses the small copies in public/images)
+images-original/
+
+# Backups and test files
+*.backup
+check.js
+
+# Room photos uploaded by managers (user content)
+public/room-photos/

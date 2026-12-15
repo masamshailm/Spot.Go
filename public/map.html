@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Map - SpotGo</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="Mystyle.css">
+  </head>
+  <body>
+    <nav>
+      <div class="logo">SpotGo</div>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="map.html">Map</a>
+        <a href="compare.html">Compare</a>
+        <a href="events.html">Events</a>
+        <a href="login.html" id="auth-link">Log in</a>
+      </div>
+    </nav>
+
+    <main>
+      <h1 class="page-title">Workspaces on the map</h1>
+      <p class="area">Click a pin to see the workspace, or find the nearest one to you.</p>
+
+      <button id="locate-btn" class="book-btn">Find the nearest workspace</button>
+      <p id="map-message" class="near-message dark"></p>
+
+      <div id="map"></div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="i18n.js"></script>
+    <script src="ui.js"></script>
+    <script src="voice.js"></script>
+    <script src="geo.js"></script>
+    <script src="map.js"></script>
+    <script src="nav.js"></script>
+  </body>
+</html>

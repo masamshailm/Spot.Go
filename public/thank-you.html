@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Thank you - SpotGo</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="Mystyle.css">
+  </head>
+  <body>
+    <nav>
+      <div class="logo">SpotGo</div>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="map.html">Map</a>
+        <a href="compare.html">Compare</a>
+        <a href="events.html">Events</a>
+        <a href="login.html" id="auth-link">Log in</a>
+      </div>
+    </nav>
+
+    <main class="thanks-page">
+      <div class="thanks-box">
+        <!-- Animated check mark: the circle and the tick draw themselves -->
+        <svg class="check-anim" width="88" height="88" viewBox="0 0 52 52" aria-hidden="true">
+          <circle class="check-circle" cx="26" cy="26" r="24" fill="none"/>
+          <path class="check-tick" fill="none" d="M15 27 l7 7 l15 -15"/>
+        </svg>
+
+        <h1 id="thanks-title">Thank you!</h1>
+        <p class="area" id="thanks-sub">We received your payment proof.</p>
+        <span class="status status-pending" id="thanks-status">waiting for confirmation</span>
+
+        <!-- The booking details -->
+        <div class="ticket" id="ticket">
+          <p class="area">Loading...</p>
+        </div>
+
+        <!-- What happens next -->
+        <ol class="steps" id="steps">
+          <li class="done">Booking created</li>
+          <li class="done">Payment proof sent</li>
+          <li class="current" id="step-confirm">The workspace confirms your booking</li>
+          <li id="step-enjoy">Enjoy your session</li>
+        </ol>
+
+        <p class="area">We will send you a notification as soon as the workspace confirms your booking.</p>
+        <p class="cancel-note" id="thanks-policy"></p>
+
+        <div class="thanks-actions">
+          <a class="book-btn" href="my-bookings.html">Go to my bookings</a>
+          <a class="book-btn light-btn" href="index.html">Back to home</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="i18n.js"></script>
+    <script src="ui.js"></script>
+    <script src="voice.js"></script>
+    <script src="geo.js"></script>
+    <script src="thank-you.js"></script>
+    <script src="nav.js"></script>
+  </body>
+</html>

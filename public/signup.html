@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign up - SpotGo</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="Mystyle.css">
+  </head>
+  <body>
+    <nav>
+      <div class="logo">SpotGo</div>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="login.html">Log in</a>
+      </div>
+    </nav>
+
+    <main class="login-page">
+      <div class="login-box">
+        <h1>Create account</h1>
+
+        <!-- Two kinds of account: a customer who books, or an owner who lists a workspace -->
+        <div class="account-types" role="radiogroup" aria-label="Account type">
+          <label class="account-type">
+            <input type="radio" name="account-type" value="user" checked>
+            <span class="account-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 19V8l8-4 8 4v11"/><path d="M9 19v-6h6v6"/></svg>
+            </span>
+            <b>I want to book a space</b>
+            <small>Students, freelancers, and trainers</small>
+          </label>
+          <label class="account-type">
+            <input type="radio" name="account-type" value="owner">
+            <span class="account-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg>
+            </span>
+            <b>I own a workspace</b>
+            <small>List your place and get bookings</small>
+          </label>
+        </div>
+
+        <label for="full-name">Full name</label>
+        <input type="text" id="full-name" placeholder="Your name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com">
+
+        <label for="phone">Phone (optional)</label>
+        <input type="tel" id="phone" placeholder="01XXXXXXXXX">
+
+        <label for="password">Password (at least 8 characters)</label>
+        <input type="password" id="password" placeholder="Choose a password">
+
+        <p id="signup-error" class="login-error"></p>
+
+        <button id="signup-btn" class="book-btn">Sign up</button>
+
+        <p class="area">Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+    </main>
+
+    <script src="i18n.js"></script>
+    <script src="ui.js"></script>
+    <script src="voice.js"></script>
+    <script src="signup.js"></script>
+  </body>
+</html>

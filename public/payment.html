@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payment - SpotGo</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="Mystyle.css">
+  </head>
+  <body>
+    <nav>
+      <div class="logo">SpotGo</div>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="login.html" id="auth-link">Log in</a>
+      </div>
+    </nav>
+
+    <main class="login-page">
+      <div class="login-box">
+        <h1>Complete your booking</h1>
+
+        <p id="summary">Loading...</p>
+        <p id="cancel-note" class="cancel-note"></p>
+
+        <div class="pay-method-box" id="method-box"></div>
+
+        <div id="online-part">
+          <p>
+            Transfer the total amount directly to the workspace, then upload a
+            photo of the transfer so the manager can confirm your booking.
+          </p>
+
+          <label for="proof">Payment proof (JPG or PNG)</label>
+          <input type="file" id="proof" accept="image/png, image/jpeg">
+
+          <p id="pay-message" class="pay-message"></p>
+
+          <button id="upload-btn" class="book-btn">Upload proof</button>
+        </div>
+
+        <div id="onsite-part" hidden>
+          <p>You do not need to pay now. Pay the total at the workspace when you arrive. The manager will confirm your booking.</p>
+          <a class="book-btn" href="my-bookings.html">Go to My Bookings</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="i18n.js"></script>
+    <script src="ui.js"></script>
+    <script src="voice.js"></script>
+    <script src="nav.js"></script>
+    <script src="payment.js"></script>
+  </body>
+</html>
