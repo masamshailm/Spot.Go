@@ -19,7 +19,7 @@ function recommendationCard(w) {
 function recommendedEventCard(e) {
   const date = new Date(e.event_date + 'T00:00:00').toLocaleDateString(dateLocale(), { weekday: 'short', day: 'numeric', month: 'short' });
   return `
-    <a class="rec-card rec-event" href="events.html">
+    <a class="rec-card rec-event" href="events.html#event-${e.id}">
       <span class="rec-date"><b>${new Date(e.event_date + 'T00:00:00').getDate()}</b>
         <small>${new Date(e.event_date + 'T00:00:00').toLocaleDateString(dateLocale(), { month: 'short' })}</small></span>
       <span class="rec-body">

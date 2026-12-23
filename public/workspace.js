@@ -88,6 +88,8 @@ fetch('/api/workspaces/' + workspaceId)
     showGallery();
     showSocialLinks(w);
     acceptedMethods = String(w.payment_methods || 'cash').split(',');
+    // Where to send the money for each online method (shown under the chosen method)
+    payAccounts = { instapay: w.instapay_address, vodafone_cash: w.vodafone_number, bank_transfer: w.bank_account };
     showPaymentMethods();
   });
 
@@ -200,6 +202,31 @@ document.getElementById('listen-btn').addEventListener('click', function () {
 // ---------- Payment methods ----------
 let acceptedMethods = [];
 let selectedMethod = null;
+let payAccounts = {};
+
+// Under the chosen method: the account to send the money to, so the customer knows it BEFORE booking.
+// Cash or card at the workspace: nothing to show.
+const PAY_ACCOUNT_LABELS = {
+  instapay: 'InstaPay address',
+  vodafone_cash: 'Vodafone Cash number',
+  bank_transfer: 'Bank account'
+};
+
+function showPayAccount() {
+  let box = document.getElementById('pay-account');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'pay-account';
+    document.getElementById('pay-methods').after(box);
+  }
+  const account = payAccounts[selectedMethod];
+  if (!account) {
+    box.innerHTML = '';
+    return;
+  }
+  box.innerHTML = '<div class="pay-detail"><span>' + PAY_ACCOUNT_LABELS[selectedMethod] + '</span><b dir="ltr">' +
+    escapeHtml(account) + '</b></div>';
+}
 
 function showPaymentMethods() {
   const mustPrepay = currentUser && currentUser.must_prepay === 1;
@@ -226,10 +253,14 @@ function showPaymentMethods() {
     first.checked = true;
     selectedMethod = first.value;
   }
+  showPayAccount();
 }
 
 document.getElementById('pay-methods').addEventListener('change', function (event) {
-  if (event.target.name === 'pay') selectedMethod = event.target.value;
+  if (event.target.name === 'pay') {
+    selectedMethod = event.target.value;
+    showPayAccount();
+  }
 });
 
 // ---------- Rooms ----------

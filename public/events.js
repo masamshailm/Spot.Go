@@ -123,7 +123,7 @@ function render() {
       (e.interested ? '★' : '☆') + ' Interested <span class="interest-count">' + e.interested_count + '</span></button>';
 
     html += `
-      <div class="event-card">
+      <div class="event-card" id="event-${e.id}">
         <div class="event-date">
           <b>${new Date(e.event_date + 'T00:00:00').getDate()}</b>
           <span>${new Date(e.event_date + 'T00:00:00').toLocaleDateString(dateLocale(), { month: 'short' })}</span>
@@ -160,6 +160,23 @@ function render() {
   eventList.innerHTML = html;
 }
 
+// A recommended card links to events.html#event-5: show that event and mark it
+function goToEvent() {
+  if (location.hash.indexOf('#event-') !== 0) return;
+  currentTab = 'all';
+  currentCategory = '';
+  for (let i = 0; i < tabButtons.length; i++) {
+    tabButtons[i].classList.toggle('active', tabButtons[i].dataset.tab === 'all');
+  }
+  renderCategories();
+  render();
+  const card = document.getElementById(location.hash.slice(1));
+  if (!card) return;
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  card.style.outline = '3px solid #5B3FD9';
+}
+window.addEventListener('hashchange', goToEvent);
+
 function load() {
   fetch('/api/events')
     .then(function (response) {
@@ -168,6 +185,7 @@ function load() {
     .then(function (events) {
       allEvents = events;
       render();
+      goToEvent();
     });
 }
 
