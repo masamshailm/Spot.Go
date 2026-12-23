@@ -1,4 +1,4 @@
-git add .const notifList = document.getElementById('notif-list');
+const notifList = document.getElementById('notif-list');
 
 fetch('/api/my/notifications')
   .then(function (response) {
