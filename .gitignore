@@ -19,3 +19,6 @@ check.js
 
 # Room photos uploaded by managers (user content)
 public/room-photos/
+
+# Personal study files (kept only on my computer)
+docs/
